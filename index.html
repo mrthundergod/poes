@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thundergod Tools</title>
+<meta name="description" content="Free fan-made tools for Path of Exile and more.">
+<style>
+:root {
+  --bg: #0c0509; --surface: #160a17; --surface-2: #1f0e22; --surface-3: #2c1433;
+  --border-soft: #2a1530; --border: #44244e;
+  --accent: #735cdd; --accent-hi: #8f7cf0; --orchid: #9000b3;
+  --hi: #b3c2f2; --text: #dfe3f5; --text-2: #b9b6cf; --label: #a597ee; --muted: #8f87a8;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-image: radial-gradient(ellipse 80% 50% at 50% -10%, #2a0b3688, transparent 70%);
+}
+a { color: inherit; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 56px 0 28px; }
+header h1 { margin: 0; font-size: clamp(28px, 5vw, 40px); letter-spacing: -.01em; color: var(--hi); }
+header p { margin: 8px 0 0; color: var(--text-2); max-width: 560px; }
+
+nav.sections { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+nav.sections a {
+  text-decoration: none; font-size: 13px; color: var(--label);
+  border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px;
+}
+nav.sections a:hover { color: var(--hi); border-color: var(--accent); }
+
+section { padding: 24px 0 8px; }
+section > h2 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--label); }
+section > p { margin: 4px 0 16px; color: var(--muted); font-size: 14px; }
+
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.card {
+  display: flex; flex-direction: column; gap: 8px; padding: 18px;
+  background: var(--surface); border: 1px solid var(--border-soft); border-radius: 10px;
+  text-decoration: none; transition: border-color .15s, background .15s, transform .15s;
+}
+a.card:hover, a.card:focus-visible { border-color: var(--accent); background: var(--surface-2); transform: translateY(-2px); outline: none; }
+.card h3 { margin: 0; font-size: 17px; color: var(--hi); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card h3 .go { color: var(--accent-hi); font-size: 18px; transition: transform .15s; }
+a.card:hover .go { transform: translateX(3px); }
+.card p { margin: 0; color: var(--text-2); font-size: 14px; flex: 1; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: 11px; color: var(--label); background: var(--surface-3); border-radius: 4px; padding: 2px 7px; }
+.card.soon { border-style: dashed; border-color: var(--border); background: transparent; }
+.card.soon h3 { color: var(--muted); }
+.card.soon p { color: var(--muted); }
+.badge { font-size: 11px; font-weight: 500; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; }
+
+footer { padding: 48px 0 32px; color: var(--muted); font-size: 12px; }
+footer p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Thundergod Tools</h1>
+    <p>Free, fan-made tools that run in your browser. Pick one to get started.</p>
+    <nav class="sections" id="nav"></nav>
+  </header>
+  <main id="main"></main>
+  <footer>
+    <p>Unofficial fan tools. Path of Exile and its artwork belong to Grinding Gear Games.</p>
+    <p><a href="https://github.com/mrthundergod/poes">Source on GitHub</a></p>
+  </footer>
+</div>
+<script src="tools.js"></script>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nav = document.getElementById('nav'), main = document.getElementById('main');
+for (const s of window.SECTIONS) {
+  nav.insertAdjacentHTML('beforeend', `<a href="#${esc(s.id)}">${esc(s.name)}</a>`);
+  const cards = s.tools.map(t => {
+    const tags = t.tags.length ? `<div class="tags">${t.tags.map(g => `<span class="tag">${esc(g)}</span>`).join('')}</div>` : '';
+    return t.status === 'live'
+      ? `<a class="card" href="tools/${esc(t.slug)}/"><h3>${esc(t.name)}<span class="go" aria-hidden="true">&rarr;</span></h3><p>${esc(t.desc)}</p>${tags}</a>`
+      : `<div class="card soon"><h3>${esc(t.name)}<span class="badge">Soon</span></h3><p>${esc(t.desc)}</p></div>`;
+  }).join('');
+  main.insertAdjacentHTML('beforeend',
+    `<section id="${esc(s.id)}"><h2>${esc(s.name)}</h2><p>${esc(s.blurb)}</p><div class="grid">${cards}</div></section>`);
+}
+</script>
+<script data-goatcounter="https://thundergod.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
