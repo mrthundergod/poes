@@ -2,7 +2,7 @@
 
 Home page for my fan-made browser tools.
 
-**Live site:** https://mrthundergod.github.io/poes/ (will move to https://poes.mrthundergod.com once the domain is set up)
+**Live site:** https://mrthundergod.github.io/poes/ (will move to https://poe.mrthundergod.com once the domain is set up)
 
 ## Tools
 | Section | Tool | Path |
