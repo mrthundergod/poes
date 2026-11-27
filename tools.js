@@ -15,11 +15,11 @@ window.SECTIONS = [
         status: 'live',
       },
       {
-        slug: 'tool-2',
-        name: 'Coming soon',
-        desc: 'A new Path of Exile tool is on the way.',
-        tags: [],
-        status: 'soon',
+        slug: 'timeless-jewels',
+        name: 'Timeless Jewel Calculator',
+        desc: 'See exactly what a timeless jewel seed does to every passive in its radius, or search all seeds for the stats you want. Local build of Vilsol/timeless-jewels.',
+        tags: ['Jewels', 'Calculator'],
+        status: 'live',
       },
       {
         slug: 'tool-3',

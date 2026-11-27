@@ -8,6 +8,7 @@ Home page for my fan-made browser tools.
 | Section | Tool | Path |
 |---|---|---|
 | Path of Exile | Atlas Tree Planner | [`tools/atlas-planner/`](tools/atlas-planner/) |
+| Path of Exile | Timeless Jewel Calculator | [`tools/timeless-jewels/`](tools/timeless-jewels/) |
 
 ## Adding a tool
 1. Put the tool in `tools/<slug>/` with its own `index.html`. Use relative paths for its files.
